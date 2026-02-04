@@ -95,6 +95,40 @@ WHERE h1.case_id > h2.case_id
 UPDATE healthcare
 SET name_ = INITCAP(name_);
 
+--Clean hospital
+
+ALTER TABLE healthcare
+ADD COLUMN hospital_cleaned TEXT;
+
+UPDATE healthcare
+SET hospital_cleaned = TRIM(
+    REGEXP_REPLACE(UPPER(hospital), '\b(LLC|INC|LTD)\b', '', 'g')
+);
+
+SELECT
+    hospital_cleaned AS before,
+    TRIM(
+        REGEXP_REPLACE(
+            hospital_cleaned,
+            '^(LLC|INC|LTD|PLC|THE|HOSPITAL)\s+',
+            '',
+            'i'
+        )
+    ) AS after
+FROM healthcare;
+LIMIT 20;
+
+
+UPDATE healthcare
+SET hospital_cleaned = TRIM(
+    REGEXP_REPLACE(
+        hospital_cleaned,
+        '^(LLC|INC|LTD|PLC|THE|HOSPITAL)\s+',
+        '',
+        'i'
+    )
+);
+
 --EDA--
 
 SELECT * FROM Healthcare
@@ -126,3 +160,4 @@ FROM healthcare;
 SELECT
 	DISTINCT admission_type
 FROM healthcare;
+
