@@ -5,7 +5,7 @@
 SELECT
 	name_
 FROM healthcare
-WHERE Hospital = 'Reed LLC';
+WHERE Hospital_cleaned = 'REED LLC';
 
 --2. Which patients were admitted after 31st dec, 2023?--
 
@@ -66,7 +66,7 @@ ORDER BY 2 DESC;
 --9. Which hospital treated the highest number of patients?
 
 SELECT
-	hospital,
+	hospital_cleaned,
 	COUNT(DISTINCT case_id) AS total_patients
 FROM healthcare
 GROUP BY 1
@@ -76,7 +76,7 @@ LIMIT 1;
 --10. What is the total billing amount per hospital?
 
 SELECT
-	hospital,
+	hospital_cleaned,
 	FLOOR(SUM(billing_amount)) AS total_billing_amt
 FROM healthcare
 GROUP BY 1
@@ -127,4 +127,22 @@ WHERE discharge_date IS NOT NULL
 GROUP BY 1
 ORDER BY 2 DESC;
 
+--16. How many patients were admitted on emergencies?
+
+SELECT
+	admission_type,
+	COUNT(*) AS total_patients
+FROM Healthcare
+WHERE admission_type = 'Emergency'
+GROUP BY 1
+ORDER BY 2;
+
+--17. What is the number of patients by blood type?
+
+SELECT
+	DISTINCT Blood_type,
+	COUNT(*) AS total_patients
+FROM Healthcare
+GROUP BY 1
+ORDER BY 2 DESC;
 
