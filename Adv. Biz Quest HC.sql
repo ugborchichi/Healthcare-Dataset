@@ -9,7 +9,7 @@ SELECT
 	AVG(billing_amount) AS avg_billing_amount
 FROM healthcare
 GROUP BY 1
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 LIMIT 5;
 
 --2. Find patients whose billing amount is above the overall average billing.
@@ -25,7 +25,7 @@ ORDER BY 2 DESC;
 --3. Rank hospitals by total revenue generated.
 
 SELECT
-	hospital,
+	hospital_cleaned,
 	SUM(billing_amount) AS total_revenue,
 	RANK() OVER (ORDER BY SUM(billing_amount) DESC) AS revenue_rank
 FROM healthcare
@@ -106,7 +106,7 @@ ORDER BY 1,2 ASC;
 --10. Which hospital is most cost-efficient (lowest avg billing per patient)?
 
 SELECT
-	hospital,
+	hospital_cleaned,
 	AVG(billing_amount) AS avg_billing_amt
 FROM healthcare
 GROUP BY 1
@@ -139,7 +139,7 @@ ORDER BY 2 DESC;
 --13. Which hospital generates high revenue but treats fewer patients?
 
 SELECT
-	hospital,
+	hospital_cleaned,
 	SUM(billing_amount) AS total_billing_amt,
 	COUNT(*) AS total_patients
 FROM healthcare
@@ -162,7 +162,33 @@ SELECT
 	AVG(billing_amount) AS billing_amount
 FROM healthcare
 GROUP BY 1
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 LIMIT 1;
 
+SELECT
+	name_,
+	medical_condition,
+	(discharge_date - date_of_admission) AS Len_of_stay,
+	billing_amount
+FROM healthcare
+ORDER BY 4 DESC;
+
+SELECT
+    medical_condition,
+    COUNT(CASE WHEN age >= 60 THEN 1 END) AS patients_60_plus,
+    COUNT(CASE WHEN age < 60 THEN 1 END)  AS patients_under_60
+FROM healthcare
+WHERE age IS NOT NULL
+  AND medical_condition IS NOT NULL
+GROUP BY medical_condition
+ORDER BY medical_condition;
+
+SELECT
+	hospital_cleaned,
+	COUNT(DISTINCT doctor) AS No_of_doctors
+FROM Healthcare
+GROUP BY 1
+ORDER BY 2 DESC;
+
+	
 --END OF ANALYSIS--
