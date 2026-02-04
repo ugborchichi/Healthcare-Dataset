@@ -1,4 +1,4 @@
-# Healthcare Dataset (Synthetic)
+# Healthcare Dataset Analysis (Synthetic)
 
 ## Project Background
 
